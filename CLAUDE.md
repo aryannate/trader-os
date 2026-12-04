@@ -22,7 +22,12 @@ Internal, self-hosted NSE F&O market board (Bullish/Bearish strength board, orde
 - Frontend: React + TypeScript + Vite + Tailwind. Numbers use JetBrains Mono with tabular-nums and Indian digit grouping.
 - Every analytics change needs a test. Replay a recorded session for anything time-based.
 
-## Commands (fill in during Phase 0)
-- `docker compose up -d` : full stack
+## Commands
+- First run: `cp .env.example .env && chmod 600 .env`, then set `POSTGRES_PASSWORD`.
+- `docker compose up -d` (or `make up`, which also rebuilds and waits for health) : full stack on 127.0.0.1 (web :8080, api :8000, db :5432, redis :6379)
+- `make smoke` : Phase 0 check against the running stack (status endpoint, web shell)
 - `make test` : backend + frontend tests
-- `make replay SESSION=fixtures/<file> SPEED=10` : run the board on recorded ticks
+- `make lint` / `make typecheck` / `make check` : ruff + eslint / mypy --strict + tsc / all of them
+- `make replay SESSION=fixtures/<file> SPEED=10` : run the board on recorded ticks (Phase 1; currently exits with a notice)
+- Dev servers: `cd backend && uv run uvicorn app.main:app --reload` and `cd web && npm run dev` (Vite proxies /api and /ws to :8000)
+- Behind a TLS-inspecting proxy, pass a CA bundle to image builds: `docker build --secret id=extra_ca,src=<bundle> ...`

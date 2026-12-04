@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Dark theme tokens (docs/SPEC.md, Design tokens). The full token set and the
+   light theme arrive in Phase 4. */
+@theme {
+  --color-bg: #07090d;
+  --color-surface-1: #0b0f15;
+  --color-surface-2: #111722;
+  --color-border: #1b2330;
+  --color-text: #e6edf3;
+  --color-text-muted: #8b96a5;
+  --color-bull: #1fd98a;
+  --color-bear: #ff4d5e;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
