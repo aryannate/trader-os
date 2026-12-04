@@ -1,0 +1,4 @@
+# Engine thresholds (docs/SPEC.md, Analytics engine).
+# Every tunable number used by app/engine lives here, never in code.
+# Phase 0 ships this file empty on purpose; Phase 2 fills it with tests.
+version: 1
